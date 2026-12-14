@@ -11,12 +11,14 @@ import ContactPage from "./pages/ContactPage";
 import VolunteerPage from "./pages/VolunteerPage";
 import type { Variant } from "./themes";
 import type { EducationTab, StreamCategoryId } from "./components/EducationSection";
+import type { HealthTab } from "./components/HealthSection";
 import { SiteMediaProvider } from "./context/SiteMediaContext";
 
 export interface NavigateOptions {
   programId?: string;
   educationTab?: EducationTab;
   streamCategory?: StreamCategoryId;
+  healthTab?: HealthTab;
 }
 
 function parseHashRoute(): { page: PageKey; options?: NavigateOptions; hasDeepHash: boolean } {
@@ -28,7 +30,16 @@ function parseHashRoute(): { page: PageKey; options?: NavigateOptions; hasDeepHa
   if (raw === "gallery") return { page: "gallery", hasDeepHash: true };
   if (raw === "contact") return { page: "contact", hasDeepHash: true };
   if (raw === "our-work" || raw === "programs") {
-    return { page: "programs", options: { programId: "health" }, hasDeepHash: true };
+    return { page: "programs", options: { programId: "health", healthTab: "work" }, hasDeepHash: true };
+  }
+  if (raw === "health") {
+    return { page: "programs", options: { programId: "health", healthTab: "work" }, hasDeepHash: true };
+  }
+  if (raw === "health-directory" || raw === "clinics" || raw === "jan-aushadhi") {
+    return { page: "programs", options: { programId: "health", healthTab: "directory" }, hasDeepHash: true };
+  }
+  if (raw === "health-schemes" || raw === "govt-schemes") {
+    return { page: "programs", options: { programId: "health", healthTab: "schemes" }, hasDeepHash: true };
   }
   if (raw === "education") {
     return { page: "programs", options: { programId: "education", educationTab: "work" }, hasDeepHash: true };
@@ -63,6 +74,11 @@ function toHashRoute(page: PageKey, options?: NavigateOptions): string {
       }
       return "#education";
     }
+    if (options?.programId === "health") {
+      if (options.healthTab === "directory") return "#health-directory";
+      if (options.healthTab === "schemes") return "#health-schemes";
+      return "#health";
+    }
     return "#our-work";
   }
   return "#home";
@@ -76,11 +92,13 @@ export default function App() {
     programId?: string;
     educationTab?: EducationTab;
     streamCategory?: StreamCategoryId;
+    healthTab?: HealthTab;
     nonce: number;
   }>({
     programId: initialRoute.options?.programId,
     educationTab: initialRoute.options?.educationTab,
     streamCategory: initialRoute.options?.streamCategory,
+    healthTab: initialRoute.options?.healthTab,
     nonce: 0,
   });
   const variant: Variant = "A";
@@ -95,6 +113,7 @@ export default function App() {
         programId: nextProgramId,
         educationTab: options?.educationTab,
         streamCategory: options?.streamCategory,
+        healthTab: options?.healthTab,
         nonce: prev.nonce + 1,
       }));
     }
@@ -117,6 +136,7 @@ export default function App() {
           programId: nextId,
           educationTab: parsed.options?.educationTab,
           streamCategory: parsed.options?.streamCategory,
+          healthTab: parsed.options?.healthTab,
           nonce: prev.nonce + 1,
         }));
       }
@@ -177,6 +197,7 @@ export default function App() {
                 targetProgramId={programTarget.programId}
                 targetEducationTab={programTarget.educationTab}
                 targetStreamCategory={programTarget.streamCategory}
+                targetHealthTab={programTarget.healthTab}
                 targetNonce={programTarget.nonce}
               />
             )}

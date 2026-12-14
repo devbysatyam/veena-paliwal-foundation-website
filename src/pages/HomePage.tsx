@@ -415,7 +415,28 @@ export default function HomePage({ variant, onNavigate }: Props) {
                       <h3 className={`text-lg font-black ${t.primaryText}`}>{p.title}</h3>
                       <p className="mt-1 text-[13px] font-semibold text-slate-500">{p.short}</p>
                       <p className="mt-2 text-sm italic text-slate-600">“{p.tagline}”</p>
-                      {p.id === "education" ? (
+                      {p.id === "health" ? (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <button
+                            onClick={() => onNavigate("programs", { programId: "health", healthTab: "work" })}
+                            className="flex items-center gap-1 rounded-md bg-[#041A3B] px-3 py-1.5 text-[11px] font-black tracking-wide text-white transition hover:bg-[#1D4ED8]"
+                          >
+                            OUR WORK <ArrowRight className="h-3 w-3" />
+                          </button>
+                          <button
+                            onClick={() => onNavigate("programs", { programId: "health", healthTab: "directory" })}
+                            className="flex items-center gap-1 rounded-md border border-[#1D4ED8]/30 bg-[#EFF6FF] px-3 py-1.5 text-[11px] font-black tracking-wide text-[#041A3B] transition hover:border-[#1D4ED8] hover:bg-[#DBEAFE]"
+                          >
+                            CLINICS &amp; JAN AUSHADHI <ArrowRight className="h-3 w-3" />
+                          </button>
+                          <button
+                            onClick={() => onNavigate("programs", { programId: "health", healthTab: "schemes" })}
+                            className="flex items-center gap-1 rounded-md bg-[#1D4ED8] px-3 py-1.5 text-[11px] font-black tracking-wide text-white transition hover:brightness-110"
+                          >
+                            FREE GOVT SCHEMES
+                          </button>
+                        </div>
+                      ) : p.id === "education" ? (
                         <div className="mt-4 flex flex-wrap gap-2">
                           <button
                             onClick={() => onNavigate("programs", { programId: "education", educationTab: "work" })}

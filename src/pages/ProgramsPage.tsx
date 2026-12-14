@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   HeartPulse, Sprout, BookOpen, Scale, Coins, CheckCircle2,
   ChevronRight, ChevronDown, ArrowRight, Camera, Compass,
+  Building2, ShieldCheck,
 } from "lucide-react";
 import { Reveal, SectionHeading, PageHero } from "../components/ui";
 import EducationSection, { type EducationTab, type StreamCategoryId } from "../components/EducationSection";
+import HealthSection, { type HealthTab } from "../components/HealthSection";
 import { THEMES, type Variant } from "../themes";
 import { useSiteMedia } from "../context/SiteMediaContext";
 import type { PageKey } from "../components/Navbar";
@@ -19,6 +21,7 @@ interface ProgramsPageProps {
   targetProgramId?: string;
   targetEducationTab?: EducationTab;
   targetStreamCategory?: StreamCategoryId;
+  targetHealthTab?: HealthTab;
   targetNonce?: number;
   onActiveProgramChange?: (id: string) => void;
 }
@@ -29,6 +32,7 @@ export default function ProgramsPage({
   targetProgramId,
   targetEducationTab,
   targetStreamCategory,
+  targetHealthTab,
   targetNonce,
   onActiveProgramChange,
 }: ProgramsPageProps) {
@@ -43,6 +47,7 @@ export default function ProgramsPage({
     return 0;
   });
   const [eduTab, setEduTab] = useState<EducationTab>(targetEducationTab || "work");
+  const [healthTab, setHealthTab] = useState<HealthTab>(targetHealthTab || "work");
   const [expanded, setExpanded] = useState<string | null>(programs[0].id);
 
   useEffect(() => {
@@ -56,7 +61,10 @@ export default function ProgramsPage({
     if (targetEducationTab) {
       setEduTab(targetEducationTab);
     }
-  }, [targetProgramId, targetEducationTab, targetStreamCategory, targetNonce, programs]);
+    if (targetHealthTab) {
+      setHealthTab(targetHealthTab);
+    }
+  }, [targetProgramId, targetEducationTab, targetStreamCategory, targetHealthTab, targetNonce, programs]);
 
   const current = programs[active] || programs[0];
 
@@ -123,7 +131,16 @@ export default function ProgramsPage({
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.45 }}
             >
-              {current.id === "education" ? (
+              {current.id === "health" ? (
+                <HealthSection
+                  variant={variant}
+                  program={current}
+                  galleryItems={gallery}
+                  onNavigate={onNavigate}
+                  activeTab={healthTab}
+                  onTabChange={setHealthTab}
+                />
+              ) : current.id === "education" ? (
                 <EducationSection
                   variant={variant}
                   program={current}
@@ -277,9 +294,19 @@ export default function ProgramsPage({
                                 ))}
                               </ul>
                               <div className="mt-4 flex flex-wrap items-center gap-4">
-                                <button onClick={() => { selectProgramIndex(i); if (p.id === "education") setEduTab("work"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`flex items-center gap-1.5 text-[13px] font-black ${isA ? "text-[#1D4ED8]" : "text-[#FF7A29]"}`}>
+                                <button onClick={() => { selectProgramIndex(i); if (p.id === "education") setEduTab("work"); if (p.id === "health") setHealthTab("work"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`flex items-center gap-1.5 text-[13px] font-black ${isA ? "text-[#1D4ED8]" : "text-[#FF7A29]"}`}>
                                   OPEN FULL SHOWCASE <ChevronRight className="h-4 w-4" />
                                 </button>
+                                {p.id === "health" && (
+                                  <>
+                                    <button onClick={() => { selectProgramIndex(i); setHealthTab("directory"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`flex items-center gap-1.5 text-[13px] font-black ${t.primaryText}`}>
+                                      <Building2 className="h-4 w-4 text-[#1D4ED8]" /> CLINICS &amp; JAN AUSHADHI <ChevronRight className="h-4 w-4" />
+                                    </button>
+                                    <button onClick={() => { selectProgramIndex(i); setHealthTab("schemes"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`flex items-center gap-1.5 text-[13px] font-black ${t.primaryText}`}>
+                                      <ShieldCheck className="h-4 w-4 text-[#1D4ED8]" /> FREE GOVT SCHEMES <ChevronRight className="h-4 w-4" />
+                                    </button>
+                                  </>
+                                )}
                                 {p.id === "education" && (
                                   <button onClick={() => { selectProgramIndex(i); setEduTab("streams"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={`flex items-center gap-1.5 text-[13px] font-black ${t.primaryText}`}>
                                     <Compass className="h-4 w-4 text-[#1D4ED8]" /> STREAMS, CAREERS &amp; COUNSELLOR <ChevronRight className="h-4 w-4" />
