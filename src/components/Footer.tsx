@@ -75,6 +75,7 @@ export default function Footer({ onNavigate }: Props) {
                   ["programs", "Our Work & Programs"],
                   ["volunteer", "Volunteer With Us"],
                   ["gallery", "Gallery"],
+                  ["donate", "Donate / QR Payment"],
                   ["contact", "Contact Us"],
                 ] as [PageKey, string][]
               ).map(([key, label]) => (

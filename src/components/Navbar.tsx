@@ -5,7 +5,7 @@ import Logo from "./Logo";
 import { THEMES, type Variant } from "../themes";
 import type { NavigateOptions } from "../App";
 
-export type PageKey = "home" | "about" | "programs" | "volunteer" | "gallery" | "contact";
+export type PageKey = "home" | "about" | "programs" | "volunteer" | "gallery" | "donate" | "contact";
 
 interface Props {
   page: PageKey;
@@ -19,6 +19,7 @@ const LINKS: { key: PageKey; label: string }[] = [
   { key: "programs", label: "Our Work" },
   { key: "volunteer", label: "Volunteer" },
   { key: "gallery", label: "Gallery" },
+  { key: "donate", label: "Donate" },
   { key: "contact", label: "Contact Us" },
 ];
 
@@ -88,7 +89,7 @@ export default function Navbar({ page, onNavigate, variant }: Props) {
                 <button
                   key={l.key}
                   onClick={() => onNavigate(l.key)}
-                  className={`relative rounded-full px-4 py-2 text-[13px] font-bold tracking-wide transition-all ${
+                  className={`relative rounded-full px-3.5 py-2 text-[13px] font-bold tracking-wide transition-all ${
                     active
                       ? isA
                         ? "bg-[#041A3B] text-white shadow-md"

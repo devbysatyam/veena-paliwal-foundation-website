@@ -46,6 +46,7 @@ export interface SiteSlots {
   galleryHero: string;
   contactHero: string;
   contactRegion: string;
+  paymentQr: string;
 }
 
 export interface SiteMedia {
@@ -164,6 +165,7 @@ function buildSiteMediaFromImages(images: typeof IMAGES): SiteMedia {
       galleryHero: images.heroChildren,
       contactHero: images.handsUnity,
       contactRegion: images.mistyMorning,
+      paymentQr: "",
     },
     slides: INTRO_SLIDES.map((s) => ({ ...s, image: mapUrl(s.image), mediaType: "image" })),
     programs: PROGRAMS.map((p) => ({
@@ -324,6 +326,12 @@ export function resolveSiteMediaFromPaths(
         testimonialsFolder.push(url);
         continue;
       }
+      if (topFolder === "payment" || topFolder === "donate" || topFolder === "qr") {
+        if (!slots.paymentQr || stem.includes("qr")) {
+          slots.paymentQr = url;
+        }
+        continue;
+      }
       if (topFolder === "contact") {
         if (isBannerName(stem)) {
           slots.contactHero = url;
@@ -392,6 +400,9 @@ export function resolveSiteMediaFromPaths(
       matched = true;
     } else if (stem === "about-1") {
       slots.aboutLeft = url;
+      matched = true;
+    } else if (stem === "payment-qr" || stem === "donate-qr" || stem === "upi-qr") {
+      slots.paymentQr = url;
       matched = true;
     } else if (stem === "about-2") {
       slots.aboutRight = url;

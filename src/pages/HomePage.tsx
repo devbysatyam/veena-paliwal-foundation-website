@@ -542,6 +542,9 @@ export default function HomePage({ variant, onNavigate }: Props) {
                 <p className="mt-1 text-sm text-white/80">We welcome CSR partnerships, grants, and community collaborations — reach out to us anytime.</p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
+                <button onClick={() => onNavigate("donate")} className={`group flex items-center gap-2 border-2 border-white/40 px-5 py-4 text-sm font-black text-white transition hover:bg-white hover:text-[#041A3B] ${isA ? "rounded-md" : "rounded-full"}`}>
+                  DONATE / QR <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
                 <button onClick={() => onNavigate("volunteer")} className={`group flex items-center gap-2 border-2 border-white/40 px-6 py-4 text-sm font-black text-white transition hover:bg-white hover:text-[#041A3B] ${isA ? "rounded-md" : "rounded-full"}`}>
                   VOLUNTEER <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
