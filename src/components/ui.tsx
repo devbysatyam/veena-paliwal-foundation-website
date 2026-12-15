@@ -59,7 +59,7 @@ export function SectionHeading({
               : `${t.chipBg} ${t.primaryText}`
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${isA ? "bg-[#EAA200]" : "bg-[#FF7A29]"}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${isA ? "bg-[#1D4ED8]" : "bg-[#FF7A29]"}`} />
           {eyebrow}
         </span>
       </Reveal>
@@ -75,9 +75,9 @@ export function SectionHeading({
       {isA ? (
         <Reveal delay={0.14}>
           <div className="mt-4 flex items-center gap-2">
-            <span className="h-[2px] w-12 rounded-full bg-gradient-to-r from-transparent to-[#EAA200]" />
-            <span className="h-2 w-2 rotate-45 bg-[#EAA200]" />
-            <span className="h-[2px] w-12 rounded-full bg-gradient-to-l from-transparent to-[#EAA200]" />
+            <span className="h-[2px] w-12 rounded-full bg-gradient-to-r from-transparent to-[#1D4ED8]" />
+            <span className="h-2 w-2 rotate-45 bg-[#1D4ED8]" />
+            <span className="h-[2px] w-12 rounded-full bg-gradient-to-l from-transparent to-[#1D4ED8]" />
           </div>
         </Reveal>
       ) : (
@@ -154,15 +154,15 @@ export function PageHero({
 
   if (isA) {
     return (
-      <div className="relative overflow-hidden bg-[#0A1F44] text-white">
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060F24] via-[#0A1F44]/85 to-[#0A1F44]/40" />
-        <div className="absolute inset-0 dot-grid-light opacity-30" />
-        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#041A3B] via-[#124094] to-[#1D4ED8] text-white">
+        {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041A3B]/90 via-[#0F3C8C]/75 to-[#1D4ED8]/65" />
+        <div className="absolute inset-0 dot-grid-light opacity-35" />
+        <div className="relative mx-auto flex max-w-7xl flex-col items-center px-5 py-16 text-center sm:px-8 sm:py-20">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-black tracking-[0.35em] text-[#F6C453]"
+            className="text-[11px] font-black tracking-[0.35em] text-[#BAE6FD]"
           >
             {eyebrow}
           </motion.p>
@@ -170,7 +170,7 @@ export function PageHero({
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="font-display-serif mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl"
+            className="font-display-sans mt-3 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl"
           >
             {title}
           </motion.h1>
@@ -178,18 +178,18 @@ export function PageHero({
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.25, duration: 0.6 }}
-            className="mt-5 h-[3px] w-28 origin-left rounded-full bg-[#EAA200]"
+            className="mx-auto mt-5 h-[3px] w-28 rounded-full bg-[#38BDF8]"
           />
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75"
+            className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/80"
           >
             {subtitle}
           </motion.p>
         </div>
-        <svg viewBox="0 0 1440 46" className="relative block w-full text-[#FFF9EF]" preserveAspectRatio="none" style={{ height: 34 }}>
+        <svg viewBox="0 0 1440 46" className="relative block w-full text-white" preserveAspectRatio="none" style={{ height: 34 }}>
           <path d="M0,46 L0,22 C240,46 480,46 720,24 C960,2 1200,6 1440,26 L1440,46 Z" fill="currentColor" />
         </svg>
       </div>
@@ -200,7 +200,7 @@ export function PageHero({
   return (
     <div className="bg-[#FFFDF6] px-3 pt-5 sm:px-5">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#06382A] text-white shadow-xl">
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />}
         <div className="absolute inset-0 bg-gradient-to-r from-[#06382A] via-[#06382A]/70 to-transparent" />
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#FF7A29]/30 blur-3xl" />
         <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-[#FFC93C]/20 blur-3xl" />
@@ -245,12 +245,12 @@ export function Marquee({ variant, items }: { variant: Variant; items: string[] 
   const isA = variant === "A";
   const row = [...items, ...items];
   return (
-    <div className={`overflow-hidden py-3.5 ${isA ? "bg-[#0A1F44]" : "bg-[#06382A]"}`}>
+    <div className={`overflow-hidden py-3.5 ${isA ? "bg-gradient-to-r from-[#041A3B] via-[#124094] to-[#041A3B]" : "bg-[#06382A]"}`}>
       <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap pr-8">
         {row.map((item, i) => (
-          <span key={i} className="flex items-center gap-8 text-[13px] font-black tracking-[0.25em] text-white/90">
+          <span key={i} className="flex items-center gap-8 text-[13px] font-black tracking-[0.25em] text-white">
             {item}
-            <span className={`h-2 w-2 rotate-45 ${isA ? "bg-[#EAA200]" : "bg-[#FF7A29]"}`} />
+            <span className={`h-2 w-2 rotate-45 ${isA ? "bg-[#38BDF8]" : "bg-[#FF7A29]"}`} />
           </span>
         ))}
       </div>

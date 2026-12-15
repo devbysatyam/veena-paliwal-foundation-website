@@ -4,12 +4,70 @@ export const CONTACT_SUBJECTS = [
   "Health support",
   "Legal guidance",
   "Livelihood / SHG help",
-  "Partnership",
+  "Funding / CSR Partnership",
   "Volunteering",
   "Other question",
 ] as const;
 
 export type ContactSubject = (typeof CONTACT_SUBJECTS)[number];
+
+export const VOLUNTEER_SECTORS = [
+  "Health & Wellness",
+  "Environmental Sustainability",
+  "Education & Skill Development",
+  "Legal Aid & Advocacy",
+  "Livelihoods & Microfinance",
+  "Local Community & Field Support",
+  "All Five Sectors / Flexible",
+] as const;
+
+export type VolunteerSector = (typeof VOLUNTEER_SECTORS)[number];
+
+export const VOLUNTEER_ROLES = [
+  "Doctor / Medical Specialist",
+  "Trainer / Workshop Facilitator",
+  "Teacher / Academic Mentor",
+  "Advocate / Paralegal Guide",
+  "Skill / SHG / Livelihood Mentor",
+  "Local Community Volunteer / Helper",
+  "Student / Youth Volunteer",
+  "Other Specialist",
+] as const;
+
+export type VolunteerRole = (typeof VOLUNTEER_ROLES)[number];
+
+export const VOLUNTEER_AVAILABILITIES = [
+  "Weekends (Sat–Sun)",
+  "Weekdays (Mon–Fri)",
+  "Camp / Event-Based",
+  "Flexible / Any Day",
+  "Online / Remote Mentoring",
+] as const;
+
+export type VolunteerAvailability = (typeof VOLUNTEER_AVAILABILITIES)[number];
+
+export const FEE_PREFERENCES = [
+  "Unpaid / Pure Seva (No fee)",
+  "Small Fee / Honorarium Requested (Negotiable)",
+  "Travel / Basic Stipend Only (Negotiable)",
+] as const;
+
+export type FeePreference = (typeof FEE_PREFERENCES)[number];
+
+export interface VolunteerSubmissionInput {
+  website: string;
+  full_name: string;
+  mobile_number: string;
+  email: string;
+  locality: string;
+  sector: VolunteerSector;
+  role: VolunteerRole;
+  qualification: string;
+  availability: VolunteerAvailability;
+  fee_preference: FeePreference;
+  expected_fee: string;
+  notes: string;
+}
 
 export interface ContactSubmissionPayload {
   secret_token: string;
@@ -229,4 +287,42 @@ export async function submitContactForm(
   } finally {
     globalThis.clearTimeout(timer);
   }
+}
+
+export function formatVolunteerMessage(input: VolunteerSubmissionInput): string {
+  const lines = [
+    "[VOLUNTEER REGISTRATION]",
+    `Role: ${input.role}`,
+    `Sector: ${input.sector}`,
+    `Locality / City: ${input.locality.trim()}`,
+    `Qualification / Skills: ${input.qualification.trim()}`,
+    `Availability: ${input.availability}`,
+    `Fee / Honorarium: ${input.fee_preference}`,
+  ];
+
+  const expectedFee = input.expected_fee.trim();
+  if (expectedFee && input.fee_preference !== "Unpaid / Pure Seva (No fee)") {
+    lines.push(`Expected Fee (Negotiable): ${expectedFee}`);
+  }
+
+  const notes = input.notes.trim();
+  if (notes) {
+    lines.push(`Notes: ${notes}`);
+  }
+
+  const combined = lines.join("\n");
+  return combined.length <= 2000 ? combined : `${combined.slice(0, 1997)}...`;
+}
+
+export async function submitVolunteerForm(
+  input: VolunteerSubmissionInput,
+): Promise<{ message?: string }> {
+  return submitContactForm({
+    website: input.website,
+    full_name: input.full_name,
+    mobile_number: input.mobile_number,
+    email: input.email,
+    subject: "Volunteering",
+    your_message: formatVolunteerMessage(input),
+  });
 }

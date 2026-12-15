@@ -1,22 +1,33 @@
-import { MapPin, Phone, Mail, Clock, ArrowRight, Heart, Globe, Share2, AtSign, Rss } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ArrowRight, Heart } from "lucide-react";
+
+function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 import Logo from "./Logo";
 import type { PageKey } from "./Navbar";
 import type { Variant } from "../themes";
+import type { NavigateOptions } from "../App";
+import { FOUNDATION_PROFILE } from "../data/content";
 
 interface Props {
   variant: Variant;
-  onNavigate: (p: PageKey) => void;
+  onNavigate: (p: PageKey, options?: NavigateOptions) => void;
 }
 
-export default function Footer({ variant, onNavigate }: Props) {
-  const isA = variant === "A";
-  const accent = isA ? "text-[#F6C453]" : "text-[#FFC93C]";
-  const accentBg = isA ? "bg-[#EAA200]" : "bg-[#FF7A29]";
+export default function Footer({ onNavigate }: Props) {
+  const accent = "text-[#93C5FD]";
+  const accentBg = "bg-white text-[#041A3B] hover:bg-[#EFF6FF]";
 
   return (
-    <footer className={`${isA ? "bg-[#0A1F44]" : "bg-[#06382A]"} relative overflow-hidden text-white`}>
+    <footer className="bg-[#041A3B] relative overflow-hidden text-white">
       {/* decorative wave top */}
-      <svg viewBox="0 0 1440 60" className={`block w-full ${isA ? "text-[#FFF9EF]" : "text-[#FFFDF6]"}`} preserveAspectRatio="none" style={{ height: 46 }}>
+      <svg viewBox="0 0 1440 60" className="block w-full text-white" preserveAspectRatio="none" style={{ height: 46 }}>
         <path
           d="M0,0 L1440,0 L1440,12 C1200,52 960,58 720,34 C480,10 240,8 0,34 Z"
           fill="currentColor"
@@ -36,22 +47,20 @@ export default function Footer({ variant, onNavigate }: Props) {
             <p className="mt-1 text-[11px] font-bold tracking-[0.3em] text-white/50">
               TOGETHER FOR A BETTER TOMORROW
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-white/65">
+            <p className="mt-3 text-sm leading-relaxed text-white/75">
               Seva · Empowerment · Transformation — serving health, education, environment, justice and
-              livelihoods across rural India.
+              community care in New Delhi. Open to CSR partnerships, grants &amp; community support.
             </p>
             <div className="mt-4 flex gap-2">
-              {[Globe, Share2, AtSign, Rss].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/25"
-                  aria-label="Social link"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+              <a
+                href="https://www.instagram.com/veenapaliwalfoundation/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/25"
+                aria-label="Instagram @veenapaliwalfoundation"
+              >
+                <InstagramIcon className="h-4 w-4" /> @veenapaliwalfoundation
+              </a>
             </div>
           </div>
 
@@ -64,7 +73,9 @@ export default function Footer({ variant, onNavigate }: Props) {
                   ["home", "Home"],
                   ["about", "About Us"],
                   ["programs", "Our Work & Programs"],
+                  ["volunteer", "Volunteer With Us"],
                   ["gallery", "Gallery"],
+                  ["donate", "Donate / QR Payment"],
                   ["contact", "Contact Us"],
                 ] as [PageKey, string][]
               ).map(([key, label]) => (
@@ -85,11 +96,17 @@ export default function Footer({ variant, onNavigate }: Props) {
           <div>
             <p className="text-xs font-black tracking-[0.3em] text-white/50">OUR FIVE PILLARS</p>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-              {["Health & Wellness", "Environmental Sustainability", "Education & Skill Development", "Legal Aid & Advocacy", "Livelihoods & Microfinance"].map((p) => (
-                <li key={p} className="flex items-start gap-2">
-                  <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${accentBg}`} />
-                  <button onClick={() => onNavigate("programs")} className="text-left hover:text-white">
-                    {p}
+              {[
+                { id: "health", label: "Health & Wellness" },
+                { id: "environment", label: "Environmental Sustainability" },
+                { id: "education", label: "Education & Skill Development" },
+                { id: "legal", label: "Legal Aid & Advocacy" },
+                { id: "livelihood", label: "Livelihoods & Microfinance" },
+              ].map((p) => (
+                <li key={p.id} className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#60A5FA]" />
+                  <button onClick={() => onNavigate("programs", { programId: p.id })} className="text-left hover:text-white">
+                    {p.label}
                   </button>
                 </li>
               ))}
@@ -102,21 +119,25 @@ export default function Footer({ variant, onNavigate }: Props) {
             <ul className="mt-4 space-y-3 text-sm text-white/75">
               <li className="flex gap-2.5">
                 <MapPin className={`h-4 w-4 shrink-0 ${accent}`} />
-                Veena Paliwal Foundation, Seva Bhawan, Jaipur, Rajasthan 302001, India
+                {FOUNDATION_PROFILE.address}
               </li>
               <li className="flex gap-2.5">
-                <Phone className={`h-4 w-4 shrink-0 ${accent}`} /> +91 141 000 0000
+                <Phone className={`h-4 w-4 shrink-0 ${accent}`} />
+                <a href="tel:+919217967977" className="hover:text-white">+91 9217967977</a>
               </li>
               <li className="flex gap-2.5">
-                <Mail className={`h-4 w-4 shrink-0 ${accent}`} /> hello@veenapaliwalfoundation.org
+                <Mail className={`h-4 w-4 shrink-0 ${accent}`} />
+                <a href="mailto:veenapaliwalfoundation.2@gmail.com" className="break-all hover:text-white">
+                  veenapaliwalfoundation.2@gmail.com
+                </a>
               </li>
               <li className="flex gap-2.5">
-                <Clock className={`h-4 w-4 shrink-0 ${accent}`} /> Mon – Sat · 9:00 AM – 6:00 PM
+                <Clock className={`h-4 w-4 shrink-0 ${accent}`} /> Mon – Sat · 10:00 AM – 2:00 PM
               </li>
             </ul>
             <button
               onClick={() => onNavigate("contact")}
-              className={`mt-4 w-full rounded-xl px-4 py-3 text-sm font-black tracking-wide transition-transform hover:-translate-y-0.5 ${accentBg} ${isA ? "text-[#0A1F44]" : "text-white"}`}
+              className={`mt-4 w-full rounded-xl px-4 py-3 text-sm font-black tracking-wide transition-transform hover:-translate-y-0.5 ${accentBg}`}
             >
               CONTACT US
             </button>
@@ -124,9 +145,9 @@ export default function Footer({ variant, onNavigate }: Props) {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} Veena Paliwal Foundation. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {FOUNDATION_PROFILE.legalName}. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
-            Made with <Heart className={`h-3.5 w-3.5 ${isA ? "fill-[#EAA200] text-[#EAA200]" : "fill-[#FF7A29] text-[#FF7A29]"}`} /> for a better tomorrow
+            Made with <Heart className="h-3.5 w-3.5 fill-[#60A5FA] text-[#60A5FA]" /> for a better tomorrow
           </p>
         </div>
       </div>
