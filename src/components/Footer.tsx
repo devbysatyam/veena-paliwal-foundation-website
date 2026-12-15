@@ -10,6 +10,7 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 import Logo from "./Logo";
+import PaymentQrSection from "./PaymentQrSection";
 import type { PageKey } from "./Navbar";
 import type { Variant } from "../themes";
 import type { NavigateOptions } from "../App";
@@ -20,7 +21,7 @@ interface Props {
   onNavigate: (p: PageKey, options?: NavigateOptions) => void;
 }
 
-export default function Footer({ onNavigate }: Props) {
+export default function Footer({ variant, onNavigate }: Props) {
   const accent = "text-[#93C5FD]";
   const accentBg = "bg-white text-[#041A3B] hover:bg-[#EFF6FF]";
 
@@ -35,7 +36,12 @@ export default function Footer({ onNavigate }: Props) {
       </svg>
 
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-6 sm:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        {/* Global QR Donation section visible on every page */}
+        <div className="mb-10">
+          <PaymentQrSection variant={variant} onNavigate={onNavigate} />
+        </div>
+
+        <div className="grid gap-10 border-t border-white/10 pt-10 md:grid-cols-2 lg:grid-cols-4">
           {/* brand */}
           <div>
             <div className="inline-block rounded-2xl bg-white p-3">
@@ -75,7 +81,6 @@ export default function Footer({ onNavigate }: Props) {
                   ["programs", "Our Work & Programs"],
                   ["volunteer", "Volunteer With Us"],
                   ["gallery", "Gallery"],
-                  ["donate", "Donate / QR Payment"],
                   ["contact", "Contact Us"],
                 ] as [PageKey, string][]
               ).map(([key, label]) => (

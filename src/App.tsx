@@ -9,7 +9,6 @@ import ProgramsPage from "./pages/ProgramsPage";
 import GalleryPage from "./pages/GalleryPage";
 import ContactPage from "./pages/ContactPage";
 import VolunteerPage from "./pages/VolunteerPage";
-import DonatePage from "./pages/DonatePage";
 import type { Variant } from "./themes";
 import type { EducationTab, StreamCategoryId } from "./components/EducationSection";
 import type { HealthTab } from "./components/HealthSection";
@@ -22,7 +21,7 @@ export interface NavigateOptions {
   healthTab?: HealthTab;
 }
 
-function parseHashRoute(): { page: PageKey; options?: NavigateOptions; hasDeepHash: boolean } {
+function parseHashRoute(): { page: PageKey; options?: NavigateOptions; hasDeepHash: boolean; scrollToDonate?: boolean } {
   if (typeof window === "undefined") return { page: "home", hasDeepHash: false };
   const raw = window.location.hash.replace(/^#\/?/, "").toLowerCase().trim();
   if (!raw) return { page: "home", hasDeepHash: false };
@@ -30,7 +29,7 @@ function parseHashRoute(): { page: PageKey; options?: NavigateOptions; hasDeepHa
   if (raw === "volunteer") return { page: "volunteer", hasDeepHash: true };
   if (raw === "gallery") return { page: "gallery", hasDeepHash: true };
   if (raw === "donate" || raw === "pay" || raw === "payment" || raw === "support") {
-    return { page: "donate", hasDeepHash: true };
+    return { page: "home", hasDeepHash: true, scrollToDonate: true };
   }
   if (raw === "contact") return { page: "contact", hasDeepHash: true };
   if (raw === "our-work" || raw === "programs") {
@@ -70,7 +69,6 @@ function toHashRoute(page: PageKey, options?: NavigateOptions): string {
   if (page === "about") return "#about";
   if (page === "volunteer") return "#volunteer";
   if (page === "gallery") return "#gallery";
-  if (page === "donate") return "#donate";
   if (page === "contact") return "#contact";
   if (page === "programs") {
     if (options?.programId === "education") {
@@ -145,10 +143,24 @@ export default function App() {
           nonce: prev.nonce + 1,
         }));
       }
+      if (parsed.scrollToDonate) {
+        window.setTimeout(() => {
+          document.getElementById("footer-donate")?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      }
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  useEffect(() => {
+    if (initialRoute.scrollToDonate) {
+      const timer = window.setTimeout(() => {
+        document.getElementById("footer-donate")?.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, [initialRoute.scrollToDonate]);
 
   // lock scroll during intro
   useEffect(() => {
@@ -208,7 +220,6 @@ export default function App() {
             )}
             {page === "volunteer" && <VolunteerPage variant={variant} />}
             {page === "gallery" && <GalleryPage variant={variant} />}
-            {page === "donate" && <DonatePage variant={variant} onNavigate={navigate} />}
             {page === "contact" && <ContactPage variant={variant} onNavigate={navigate} />}
           </motion.main>
         </AnimatePresence>

@@ -5,7 +5,7 @@ import Logo from "./Logo";
 import { THEMES, type Variant } from "../themes";
 import type { NavigateOptions } from "../App";
 
-export type PageKey = "home" | "about" | "programs" | "volunteer" | "gallery" | "donate" | "contact";
+export type PageKey = "home" | "about" | "programs" | "volunteer" | "gallery" | "contact";
 
 interface Props {
   page: PageKey;
@@ -19,7 +19,6 @@ const LINKS: { key: PageKey; label: string }[] = [
   { key: "programs", label: "Our Work" },
   { key: "volunteer", label: "Volunteer" },
   { key: "gallery", label: "Gallery" },
-  { key: "donate", label: "Donate" },
   { key: "contact", label: "Contact Us" },
 ];
 

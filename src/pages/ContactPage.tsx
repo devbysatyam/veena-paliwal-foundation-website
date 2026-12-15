@@ -216,30 +216,28 @@ export default function ContactPage({
             </Reveal>
 
             {/* Direct QR Payment quick card */}
-            {onNavigate && (
-              <Reveal delay={0.18}>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("donate")}
-                  className="group flex w-full items-center justify-between gap-4 rounded-xl border-2 border-[#BFDBFE] bg-[#EFF6FF] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-md"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#041A3B] text-white shadow">
-                      <QrCode className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className={`text-sm font-black ${t.primaryText}`}>
-                        Support Directly via QR Code / UPI
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-600">
-                        Open our dedicated QR Payment section to contribute to education, health, or community seva.
-                      </p>
-                    </div>
+            <Reveal delay={0.18}>
+              <button
+                type="button"
+                onClick={() => document.getElementById("footer-donate")?.scrollIntoView({ behavior: "smooth" })}
+                className="group flex w-full items-center justify-between gap-4 rounded-xl border-2 border-[#BFDBFE] bg-[#EFF6FF] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-md"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#041A3B] text-white shadow">
+                    <QrCode className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className={`text-sm font-black ${t.primaryText}`}>
+                      Support Directly via QR Code / UPI
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      Jump to the QR Payment section in the footer below to contribute to education, health, or community seva.
+                    </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#1D4ED8] transition-transform group-hover:translate-x-1" />
-                </button>
-              </Reveal>
-            )}
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#1D4ED8] transition-transform group-hover:translate-x-1" />
+              </button>
+            </Reveal>
 
             {/* map-like card */}
             <Reveal delay={0.2}>
