@@ -114,11 +114,61 @@ export function buildRawGitHubUrl(repo: string, branch: string, filePath: string
   return `https://raw.githubusercontent.com/${repo}/${branch}/${encoded}`;
 }
 
-export function formatTitleFromFilename(filename: string): string {
-  const stem = filename.replace(/\.[^.]+$/, "");
-  const cleaned = stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
-  if (!cleaned) return "Community Moment";
-  return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+const CATEGORY_IMAGE_TITLES: Record<string, string[]> = {
+  Education: [
+    "Classroom & Learning Support",
+    "Student Empowerment Drive",
+    "Education & Skill Development",
+  ],
+  Health: [
+    "Community Health & Wellness",
+    "Preventive Health Outreach",
+    "Community Care Initiative",
+  ],
+  Environment: [
+    "Environmental Sustainability",
+    "Green Neighbourhood Initiative",
+    "Clean & Green Community Drive",
+  ],
+  Livelihood: [
+    "Livelihoods & Microfinance",
+    "Skill & Self-Reliance Drive",
+    "Community Care & Empowerment",
+  ],
+  "Legal Aid": [
+    "Legal Aid & Advocacy",
+    "Rights & Welfare Awareness",
+    "Community Legal Guidance",
+  ],
+  Community: [
+    "Community Seva & Outreach",
+    "Together for a Better Tomorrow",
+    "Grassroots Community Care",
+  ],
+};
+
+const CATEGORY_VIDEO_TITLES: Record<string, string[]> = {
+  Education: ["Education & Learning in Action", "Classroom & Skill Highlights"],
+  Health: ["Health & Wellness in Action", "Community Care Highlights"],
+  Environment: ["Environmental Sustainability in Action", "Green Drive Highlights"],
+  Livelihood: ["Livelihoods & Care in Action", "Community Empowerment Highlights"],
+  "Legal Aid": ["Legal Aid & Awareness in Action", "Community Guidance Highlights"],
+  Community: ["Community Seva in Action", "Field Moments Highlights"],
+};
+
+function getMediaDisplayTitle(
+  tag: string,
+  mediaType: "image" | "video",
+  counts: Map<string, number>,
+): string {
+  const key = `${mediaType}:${tag}`;
+  const idx = counts.get(key) ?? 0;
+  counts.set(key, idx + 1);
+  const pool =
+    mediaType === "video"
+      ? CATEGORY_VIDEO_TITLES[tag] || CATEGORY_VIDEO_TITLES.Community
+      : CATEGORY_IMAGE_TITLES[tag] || CATEGORY_IMAGE_TITLES.Community;
+  return pool[idx % pool.length];
 }
 
 function getStem(filename: string): string {
@@ -246,6 +296,7 @@ export function resolveSiteMediaFromPaths(
   const contactFolder: string[] = [];
   const uploadedGallery: GalleryItem[] = [];
   const uploadedVideos: VideoItem[] = [];
+  const mediaTitleCounts = new Map<string, number>();
 
   for (const fullPath of mediaPaths) {
     const isVideo = VIDEO_EXT_RE.test(fullPath);
@@ -260,7 +311,6 @@ export function resolveSiteMediaFromPaths(
 
     // Handle videos (whether uploaded in videos/ or images/)
     if (isVideo) {
-      const title = formatTitleFromFilename(filename);
       let tag = "Community";
 
       if (parts.length >= 2) {
@@ -297,6 +347,7 @@ export function resolveSiteMediaFromPaths(
         }
       }
 
+      const title = getMediaDisplayTitle(tag, "video", mediaTitleCounts);
       uploadedVideos.push({ src: url, tag, title });
       uploadedGallery.push({ src: url, tag, title, mediaType: "video" });
       continue;
@@ -358,20 +409,22 @@ export function resolveSiteMediaFromPaths(
           continue;
         }
         const subTag = parts.length >= 3 ? normalizeGalleryTag(parts[1]) : null;
+        const tag = subTag || "Community";
         uploadedGallery.push({
           src: url,
-          tag: subTag || "Community",
-          title: formatTitleFromFilename(filename),
+          tag,
+          title: getMediaDisplayTitle(tag, "image", mediaTitleCounts),
           mediaType: "image",
         });
         continue;
       }
 
       const directTag = normalizeGalleryTag(parts[0]);
+      const tag = directTag || "Community";
       uploadedGallery.push({
         src: url,
-        tag: directTag || "Community",
-        title: formatTitleFromFilename(filename),
+        tag,
+        title: getMediaDisplayTitle(tag, "image", mediaTitleCounts),
         mediaType: "image",
       });
       continue;
@@ -444,7 +497,7 @@ export function resolveSiteMediaFromPaths(
       uploadedGallery.push({
         src: url,
         tag: "Community",
-        title: formatTitleFromFilename(filename),
+        title: getMediaDisplayTitle("Community", "image", mediaTitleCounts),
         mediaType: "image",
       });
     }

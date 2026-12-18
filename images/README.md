@@ -20,7 +20,7 @@ No coding, no admin login, and no redeploying needed — the website fetches pho
 | `images/programs/livelihood/` | **Livelihoods & Microfinance** | 1st photo = main cover; up to 3 thumbnails |
 | `images/testimonials/` | Home page "Voices of Change" avatars | 1st, 2nd, 3rd photos map to the 3 testimonials |
 | `images/contact/` | Contact Us page | `banner.jpg` = top banner; other photo = region card |
-| `images/gallery/<Category>/` | **Gallery page** under that filter tab | Subfolders: `Education`, `Health`, `Environment`, `Livelihood`, `Community`, `Legal Aid`. File names become photo titles (e.g. `Eye-Camp-Jaipur.jpg` → *"Eye Camp Jaipur"*). |
+| `images/gallery/<Category>/` | **Gallery page** under that filter tab | Subfolders: `Education`, `Health`, `Environment`, `Livelihood`, `Community`, `Legal Aid`. Photos automatically receive clean category titles (raw file names are never shown). |
 
 ---
 
